@@ -1,44 +1,33 @@
 {
-  // Visit https://aka.ms/tsconfig to read more about this file
+  // Configurações de como o TypeScript vai ler e compilar o projeto.
   "compilerOptions": {
-    // File Layout
-    // "rootDir": "./src",
-    // "outDir": "./dist",
+    // Pasta onde ficam os arquivos .ts que a gente escreve.
+    "rootDir": "./src",
 
-    // Environment Settings
-    // See also https://aka.ms/tsconfig/module
+    // Pasta onde o "npx tsc" vai colocar os arquivos .js prontos para rodar.
+    "outDir": "./dist",
+
+    // Versão do JavaScript que vai ser gerada. ES2022 roda em qualquer Node atual.
+    "target": "ES2022",
+
+    // Jeito que os arquivos se conectam (import/export) quando rodam no Node.
     "module": "nodenext",
-    "target": "esnext",
-    "types": [],
-    // For nodejs:
-    // "lib": ["esnext"],
-    // "types": ["node"],
-    // and npm install -D @types/node
 
-    // Other Outputs
-    "sourceMap": true,
-    "declaration": true,
-    "declarationMap": true,
+    // Jeito que o TypeScript encontra o arquivo de um import (ex.: "./tipos").
+    "moduleResolution": "nodenext",
 
-    // Stricter Typechecking Options
-    "noUncheckedIndexedAccess": true,
-    "exactOptionalPropertyTypes": true,
-
-    // Style Options
-    // "noImplicitReturns": true,
-    // "noImplicitOverride": true,
-    // "noUnusedLocals": true,
-    // "noUnusedParameters": true,
-    // "noFallthroughCasesInSwitch": true,
-    // "noPropertyAccessFromIndexSignature": true,
-
-    // Recommended Options
+    // Liga todas as checagens de tipo mais rígidas.
+    // Inclui dar erro quando algo fica sem tipo (vira "any" sem a gente pedir).
     "strict": true,
-    "jsx": "react-jsx",
-    "verbatimModuleSyntax": true,
-    "isolatedModules": true,
-    "noUncheckedSideEffectImports": true,
-    "moduleDetection": "force",
-    "skipLibCheck": true,
-  }
+
+    // Dá erro se um import usar o nome do arquivo com letra maiúscula/minúscula diferente.
+    // Evita código que funciona no Windows e quebra no computador do colega.
+    "forceConsistentCasingInFileNames": true,
+
+    // Pula a checagem dos tipos de bibliotecas de fora. Deixa a compilação mais rápida.
+    "skipLibCheck": true
+  },
+
+  // Diz para o TypeScript compilar só o que está dentro da pasta src.
+  "include": ["src"]
 }
